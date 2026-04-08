@@ -1,6 +1,7 @@
 import { useState } from "react";
 import JournalForm from "../components/JournalForm";
 import MoodChart from "../components/MoodChart";
+import { baserul } from "../components/helper/Helper";
 function Journal() {
   const [journalText, setJournalText] = useState("");
   const [mood, setMood] = useState("Happy");
@@ -12,7 +13,7 @@ function Journal() {
     }
 
     try {
-      await fetch("http://127.0.0.1:4000/journal", {
+      await fetch(`${baserul}/journal`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

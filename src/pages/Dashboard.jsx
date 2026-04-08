@@ -1,5 +1,6 @@
 import { PieChart, Pie, Cell, Tooltip, Legend } from "recharts";
 import { useEffect, useState } from "react";
+import { baserul } from "../components/helper/Helper";
 
 const COLORS = ["#6366F1", "#EF4444", "#F59E0B", "#10B981"];
 
@@ -7,7 +8,7 @@ function Dashboard() {
   const [data, setData] = useState([]);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:4000/journals")
+    fetch(`${baserul}/journals`)
       .then((res) => res.json())
       .then((journals) => {
         const moodCount = {};

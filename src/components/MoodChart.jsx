@@ -6,6 +6,7 @@ import {
   Legend
 } from "chart.js";
 import { Pie } from "react-chartjs-2";
+import { baserul } from "./helper/Helper";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -13,7 +14,7 @@ function MoodChart() {
   const [journals, setJournals] = useState([]);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:4000/journals")
+    fetch(`${baserul}/journals`)
       .then((res) => res.json())
       .then((data) => setJournals(data))
       .catch((err) => console.error("Fetch error:", err));

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import { baserul } from "./helper/Helper";
 
 function JournalForm() {
   const [journals, setJournals] = useState([]);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:4000/journals")
+    fetch(`${baserul}/journals`)
       .then((res) => res.json())
       .then((data) => setJournals(data.reverse()))
       .catch((err) => console.error("Fetch error:", err));

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { baserul } from "../components/helper/Helper";
 
 function Chatbot() {
   const [message, setMessage] = useState("");
@@ -10,7 +11,7 @@ function Chatbot() {
     if (!message.trim()) return;
 
     try {
-      const res = await fetch("http://127.0.0.1:4000/chat", {
+      const res = await fetch(`${baserul}/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

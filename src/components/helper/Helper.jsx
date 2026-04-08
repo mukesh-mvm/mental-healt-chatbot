@@ -1,0 +1,1 @@
+export const baserul = "https://mental-health-detection-chat-bot.onrender.com"
