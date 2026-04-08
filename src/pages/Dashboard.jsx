@@ -13,6 +13,8 @@ function Dashboard() {
       .then((journals) => {
         const moodCount = {};
 
+        console.log("Fetched journals:", journals); 
+
         journals.forEach((j) => {
           moodCount[j.mood] = (moodCount[j.mood] || 0) + 1;
         });

@@ -13,6 +13,8 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 function MoodChart() {
   const [journals, setJournals] = useState([]);
 
+  console.log("Rendering MoodChart, journals state:", journals)
+
   useEffect(() => {
     fetch(`${baserul}/journals`)
       .then((res) => res.json())
