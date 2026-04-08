@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(null);
-
+ const navigate = useNavigate();
   // ✅ Get user from localStorage
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -18,7 +18,8 @@ function Navbar() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     setUser(null);
-    window.location.href = "/login";
+     navigate("/journal");
+    
   };
 
   return (

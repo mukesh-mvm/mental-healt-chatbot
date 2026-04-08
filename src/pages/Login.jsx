@@ -45,7 +45,7 @@ function Login() {
       alert("Login successful 🎉");
 
       // redirect (change to dashboard if you have one)
-      window.location.href = "/journal";
+      navigate("/journal");
 
     } catch (err) {
       setError(err.message);
